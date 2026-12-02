@@ -76,7 +76,7 @@ public class ElectroMove {
 
 		// Afegir els 10 vehicles al gestor
                 // PENDENT
-                
+
 
 		// Creació dels 5 punts de càrrega
 		PuntCarrega pc1 = new PuntCarrega("BCN-001", new Coordenades(41.4750, 2.1800),
