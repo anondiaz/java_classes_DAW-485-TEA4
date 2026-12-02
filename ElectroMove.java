@@ -7,10 +7,10 @@ public class ElectroMove {
 		int opcio;
 
 		// Creació del gestor de vehicles amb capacitat per a MAX_V elements
-		GestorVehicles gestorV = // PENDENT
+		GestorVehicles gestorV = new GestorVehicles(MAX_V); // PENDENT
 
 		// Creació del gestor de vehicles amb capacitat per a MAX_PC elements
-		GestorPuntsCarrega gestorPC = // PENDENT
+		GestorPuntsCarrega gestorPC = new GestorPuntsCarrega(MAX_PC); // PENDENT
 		// inicialitzar les dades
 		// PENDENT
 
@@ -76,6 +76,7 @@ public class ElectroMove {
 
 		// Afegir els 10 vehicles al gestor
                 // PENDENT
+                
 
 		// Creació dels 5 punts de càrrega
 		PuntCarrega pc1 = new PuntCarrega("BCN-001", new Coordenades(41.4750, 2.1800),
