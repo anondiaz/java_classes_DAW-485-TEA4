@@ -34,6 +34,22 @@ public class GestorPuntsCarrega {
     // paràmetre. Si no hi ha cap punt lliure retornar null
     public PuntCarrega getPuntCarregaLliureMesProxim(Coordenades c) {
         // PENDENT
+		PuntCarrega puntLliureMesProper = null;
+		double minimDistancia = Double.MAX_VALUE;
+		for (int i = 0; i < totalPuntsCarrega; i++) {
+			PuntCarrega puntActual = puntsCarrega[i];
+			// Comprovem si el punt de càrrega està lliure
+			if (puntActual.getEstat() == PuntCarrega.DISPONIBLE) {
+				// Calculem la distància entre el punt de càrrega i el vehicle
+				double distancia = puntActual.getUbicacio().distancia(c);
+				// Si trobem una distància menor que la mínima actual, la guardem
+				if (distancia < minimDistancia) {
+					minimDistancia = distancia;
+					puntLliureMesProper = puntActual;
+				}
+			}
+		}
+		return puntLliureMesProper;
     }
 
 }

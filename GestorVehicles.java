@@ -118,17 +118,13 @@ public class GestorVehicles {
 	// PENDENT
 		String[] marques = new String[totalVehicles];
 		String llistat = "Marca\tBEV\tPHEV\n";
-		int bev = 0;
-		int phev = 0;
 		for (int i = 0; i < totalVehicles; i++){
 			marques[i] = vehicles[i].getMarca();
 		}
-		
 		String[] marquesNetes = eliminaDuplicats(marques);
-		
 		for (int i = 0; i < marquesNetes.length; i++){
-			bev = 0;
-			phev = 0;
+			int bev = 0;
+			int phev = 0;
 			for (int j = 0; j < totalVehicles; j++){
 				if(vehicles[j].getMarca().equals(marquesNetes[i])) {
 					if(vehicles[j] instanceof VehicleBEV) {
@@ -137,7 +133,6 @@ public class GestorVehicles {
 						phev++;
 					}
 				}
-				
 			}
 			llistat = llistat + marquesNetes[i] + "\t" + bev + "\t" + phev + "\n";
 		}
