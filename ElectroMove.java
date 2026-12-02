@@ -13,18 +13,26 @@ public class ElectroMove {
 		GestorPuntsCarrega gestorPC = new GestorPuntsCarrega(MAX_PC); // PENDENT
 		// inicialitzar les dades
 		// PENDENT
+		inicialitzar(gestorV, gestorPC);
 
 		do {
 			opcio = menu();
 			switch (opcio) {
 				case 1:
 					// PENDENT
+					System.out.println("Llista de tots els vehicles:\n");
+					System.out.println(gestorV.obtenirLlistat());
 					break;
 				case 2:
 					// PENDENT
+					System.out.println("Llista de vehicles 100% elèctrics:\n");
+					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.BEV));
+					System.out.println("Llista de vehicles híbrids endollables:\n");
+					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.PHEV));
 					break;
 				case 3:
 					// PENDENT
+					System.out.println(gestorV.obtenirLlistatPerMarques());
 					break;
 				case 4:
 					// PENDENT
@@ -76,6 +84,14 @@ public class ElectroMove {
 
 		// Afegir els 10 vehicles al gestor
                 // PENDENT
+		Vehicle[] vehiclesInicials = {
+			bev1, bev2, bev3, bev4, bev5,
+			phev1, phev2, phev3, phev4, phev5
+		};
+
+		for (int i = 0; i < vehiclesInicials.length; i++) {
+			gestorV.afegir(vehiclesInicials[i]);
+		}
 
 
 		// Creació dels 5 punts de càrrega
@@ -91,7 +107,14 @@ public class ElectroMove {
 				50.0, PuntCarrega.TYPE2);
 
 		// Afegir els 5 punts de càrrega al gestor
-                // PENDENT 
+                // PENDENT
+		PuntCarrega[] puntsCarregaInicials = {
+			pc1, pc2, pc3, pc4, pc5
+		};
+
+		for (int i = 0; i < puntsCarregaInicials.length; i++) {
+			gestorPC.afegir(puntsCarregaInicials[i]);
+		}
 	}
 
 	public static int menu() {

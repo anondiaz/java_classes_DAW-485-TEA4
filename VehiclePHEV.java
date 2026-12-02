@@ -35,7 +35,7 @@ public class VehiclePHEV extends Vehicle {
     public String toString(){
         String dades = super.toString();
         dades = dades.substring(0, dades.length() - 1);
-        return dades + ", " + this.capacitatBateria + ", " + this.consumCombustible + "}";
+        return dades + ", " + this.capacitatBateria + " kWh, " + this.consumCombustible + " l/100km}";
     }
 
 }

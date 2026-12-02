@@ -117,7 +117,7 @@ public class GestorVehicles {
     public String obtenirLlistatPerMarques() {
 	// PENDENT
 		String[] marques = new String[totalVehicles];
-		String llistat = "Marca\tBEV\tPHEV\n";
+		String llistat = "\nMarca\tBEV\tPHEV\n";
 		for (int i = 0; i < totalVehicles; i++){
 			marques[i] = vehicles[i].getMarca();
 		}

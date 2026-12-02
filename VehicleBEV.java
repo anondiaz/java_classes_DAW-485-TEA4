@@ -53,7 +53,7 @@ public class VehicleBEV extends Vehicle {
     public String toString(){
         String dades = super.toString();
         dades = dades.substring(0, dades.length() - 1);
-        return dades + ", " + this.tempsCarrega + ", " + this.informacioConnector() + "}";
+        return dades + ", " + this.tempsCarrega + " hores, " + this.informacioConnector() + "}";
         
     }
 }
