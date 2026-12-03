@@ -1,5 +1,5 @@
 public class ElectroMove {
-	private static final int MAX_V = 20;
+	private static final int MAX_V = 12;
 	private static final int MAX_PC = 10;
 
 	public static void main(String[] args) {
@@ -36,12 +36,16 @@ public class ElectroMove {
 					break;
 				case 4:
 					// PENDENT
+					System.out.println("Llista de tots els punts de càrrega:\n");
+					System.out.println(gestorPC.obtenirLlistat());
 					break;
 				case 5:
 					// PENDENT
+					posarEnCarrega(gestorV, gestorPC);
 					break;
 				case 6:
 					// PENDENT
+					altaVehicle(gestorV);
 					break;
 				case 7:
 					System.out.println("\nSortint del programa...");
@@ -138,10 +142,69 @@ public class ElectroMove {
 
 	public static void posarEnCarrega(GestorVehicles gestorV, GestorPuntsCarrega gestorPC) {
 	        // PENDENT
+		// Solicito la matricula
+		System.out.print("Introdueix matrícula vehicle: ");
+		String matricula = InputUtils.readLine();
+		Vehicle vehicleBuscat = gestorV.getVehicle(matricula);
+		if(vehicleBuscat != null){
+			Coordenades coordenadesVehicleBuscat = vehicleBuscat.getUbicacio();
+			PuntCarrega puntCarregaProper = gestorPC.getPuntCarregaLliureMesProxim(coordenadesVehicleBuscat);
+			if(puntCarregaProper != null){
+				System.out.println("\nEl vehicle s'està carregant al punt de càrrega " + puntCarregaProper.getIdentificador());
+				puntCarregaProper.setEstat(PuntCarrega.OCUPAT);
+				vehicleBuscat.carregar();
+				
+			}else {
+				System.out.println("\nNo hi ha cap punt de càrrega lliure.");
+			}
+		} else {
+			System.out.println("\nLa matrícula del vehicle no existeix");
+		} 
 	}
 
 	public static void altaVehicle(GestorVehicles gestorV) {
 		// PENDENT
+		// Buscar
+		if (gestorV.hiHaEspaiDisponible()){
+			System.out.print("Matrícula: ");
+			String matricula = InputUtils.readLine();
+			if(!gestorV.vehicleExisteix(matricula)){
+				System.out.print("Marca: ");
+				String marca = InputUtils.readLine();
+				System.out.print("Model: ");
+				String model = InputUtils.readLine();				
+				System.out.print("Autonomia (en km): ");
+				int autonomia = InputUtils.readInt(1, Integer.MAX_VALUE);				
+				System.out.print("Ubicació: ");
+				System.out.print("\n\tLatitud: ");
+				double latitud = InputUtils.readReal(Coordenades.MIN_LAT, Coordenades.MAX_LAT);
+				System.out.print("\tLongitud: ");
+				double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
+				System.out.print("Tipologia vehicle (1 - BEV | 2 - PHEV): ");
+				int tipus = InputUtils.readInt(1, 2);
+				Vehicle nou;
+				Coordenades ubicacio = new Coordenades(latitud, longitud);
+				if (tipus == GestorVehicles.BEV){
+					System.out.print("Temps de càrrega (en hores): ");
+					double carrega = InputUtils.readReal(Double.MIN_VALUE, Double.MAX_VALUE);
+					System.out.print("Tipus connector (1 - TYPE2 | 2 - CCS | 3 - CHADEMO): ");
+					int connector = InputUtils.readInt(1, 3);
+					nou = new VehicleBEV(matricula, marca, model, autonomia, ubicacio, carrega, connector);
+				} else {
+					System.out.print("Capacitat de la bateria (kWh): ");
+					double capacitat = InputUtils.readReal(Double.MIN_VALUE, Double.MAX_VALUE);
+					System.out.print("Consum combustible (litres/100km): ");
+					double consum = InputUtils.readReal(0, Double.MAX_VALUE);
+					nou = new VehiclePHEV(matricula, marca, model, autonomia, ubicacio, capacitat, consum);
+				}
+				gestorV.afegir(nou);
+				System.out.println("\nEl vehicle ha estat creat.");			
+			} else {
+				System.out.println("\nAquesta matrícula ja existeix.");
+			}
+		} else {
+			System.out.println("No es poden registrar més vehicles.");
+		}	
 	}
 
 }
