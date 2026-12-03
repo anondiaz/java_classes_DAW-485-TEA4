@@ -7,6 +7,7 @@ public class VehicleBEV extends Vehicle {
 
     // constructor 
     public VehicleBEV(String matricula, String marca, String model, int autonomia, Coordenades ubicacio, double tempsCarrega, int tipusConnector){
+        // Cridem la superclase per completar les dades
         super(matricula, marca, model, autonomia, ubicacio);
         this.tempsCarrega = tempsCarrega;
         this.tipusConnector = tipusConnector;
@@ -33,6 +34,7 @@ public class VehicleBEV extends Vehicle {
 
     // mètode instància
     public String informacioConnector() {
+        // Aprofitem que les constants dels connectors estan a PuntCarrega, així retornem els mateixos valors
         String connector;
         switch (this.tipusConnector) {
             case PuntCarrega.TYPE2:
@@ -51,6 +53,7 @@ public class VehicleBEV extends Vehicle {
     // toString
     @Override 
     public String toString(){
+		// Cridem el toString de la superclasse
         String dades = super.toString();
         dades = dades.substring(0, dades.length() - 1);
         return dades + ", " + this.tempsCarrega + " hores, " + this.informacioConnector() + "}";

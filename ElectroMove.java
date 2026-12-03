@@ -1,5 +1,5 @@
 public class ElectroMove {
-	private static final int MAX_V = 12;
+	private static final int MAX_V = 20;
 	private static final int MAX_PC = 10;
 
 	public static void main(String[] args) {
@@ -7,44 +7,38 @@ public class ElectroMove {
 		int opcio;
 
 		// Creació del gestor de vehicles amb capacitat per a MAX_V elements
-		GestorVehicles gestorV = new GestorVehicles(MAX_V); // PENDENT
+		GestorVehicles gestorV = new GestorVehicles(MAX_V); 
 
 		// Creació del gestor de vehicles amb capacitat per a MAX_PC elements
-		GestorPuntsCarrega gestorPC = new GestorPuntsCarrega(MAX_PC); // PENDENT
+		GestorPuntsCarrega gestorPC = new GestorPuntsCarrega(MAX_PC); 
+		
 		// inicialitzar les dades
-		// PENDENT
 		inicialitzar(gestorV, gestorPC);
 
 		do {
 			opcio = menu();
 			switch (opcio) {
 				case 1:
-					// PENDENT
 					System.out.println("Llista de tots els vehicles:\n");
 					System.out.println(gestorV.obtenirLlistat());
 					break;
 				case 2:
-					// PENDENT
 					System.out.println("Llista de vehicles 100% elèctrics:\n");
 					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.BEV));
 					System.out.println("Llista de vehicles híbrids endollables:\n");
 					System.out.println(gestorV.obtenirLlistatPerTipus(GestorVehicles.PHEV));
 					break;
 				case 3:
-					// PENDENT
 					System.out.println(gestorV.obtenirLlistatPerMarques());
 					break;
 				case 4:
-					// PENDENT
 					System.out.println("Llista de tots els punts de càrrega:\n");
 					System.out.println(gestorPC.obtenirLlistat());
 					break;
 				case 5:
-					// PENDENT
 					posarEnCarrega(gestorV, gestorPC);
 					break;
 				case 6:
-					// PENDENT
 					altaVehicle(gestorV);
 					break;
 				case 7:
@@ -87,12 +81,11 @@ public class ElectroMove {
 				1.3);
 
 		// Afegir els 10 vehicles al gestor
-                // PENDENT
 		Vehicle[] vehiclesInicials = {
 			bev1, bev2, bev3, bev4, bev5,
 			phev1, phev2, phev3, phev4, phev5
 		};
-
+		// Recorrem l'array que hem creat amb tots els vehicles per donar-los d'alta
 		for (int i = 0; i < vehiclesInicials.length; i++) {
 			gestorV.afegir(vehiclesInicials[i]);
 		}
@@ -111,11 +104,10 @@ public class ElectroMove {
 				50.0, PuntCarrega.TYPE2);
 
 		// Afegir els 5 punts de càrrega al gestor
-                // PENDENT
 		PuntCarrega[] puntsCarregaInicials = {
 			pc1, pc2, pc3, pc4, pc5
 		};
-
+		// Recorrem l'array que hem creat amb tots els punts de càrrega per donar-los d'alta
 		for (int i = 0; i < puntsCarregaInicials.length; i++) {
 			gestorPC.afegir(puntsCarregaInicials[i]);
 		}
@@ -141,34 +133,39 @@ public class ElectroMove {
 
 
 	public static void posarEnCarrega(GestorVehicles gestorV, GestorPuntsCarrega gestorPC) {
-	        // PENDENT
-		// Solicito la matricula
+		// Demanem la matricula i la comprobem
 		System.out.print("Introdueix matrícula vehicle: ");
 		String matricula = InputUtils.readLine();
 		Vehicle vehicleBuscat = gestorV.getVehicle(matricula);
 		if(vehicleBuscat != null){
+			// Obtenim les coordenades
 			Coordenades coordenadesVehicleBuscat = vehicleBuscat.getUbicacio();
+			// Busquem el punt de càrrega més proper
 			PuntCarrega puntCarregaProper = gestorPC.getPuntCarregaLliureMesProxim(coordenadesVehicleBuscat);
+			// Si hi ha algún de lliure, triem el més proper, posem el vehicle a carregar i marquem com ocupat el punt de càrrega
 			if(puntCarregaProper != null){
 				System.out.println("\nEl vehicle s'està carregant al punt de càrrega " + puntCarregaProper.getIdentificador());
 				puntCarregaProper.setEstat(PuntCarrega.OCUPAT);
 				vehicleBuscat.carregar();
-				
 			}else {
+				// Si no hi ha cap punt de càrrega lliure, mostrem el missatge
 				System.out.println("\nNo hi ha cap punt de càrrega lliure.");
 			}
 		} else {
+			// Si la matricula no existeix, mostrem el missatge
 			System.out.println("\nLa matrícula del vehicle no existeix");
 		} 
 	}
 
 	public static void altaVehicle(GestorVehicles gestorV) {
-		// PENDENT
-		// Buscar
+		// Comprobem si hi ha espai lliure
 		if (gestorV.hiHaEspaiDisponible()){
+			// Si en trobem demanem la matricula
 			System.out.print("Matrícula: ");
 			String matricula = InputUtils.readLine();
+			// Comprobem si la matricula existeix
 			if(!gestorV.vehicleExisteix(matricula)){
+				// Demanem la resta de dades i a les numeriques limitem els valors acceptats
 				System.out.print("Marca: ");
 				String marca = InputUtils.readLine();
 				System.out.print("Model: ");
@@ -182,27 +179,37 @@ public class ElectroMove {
 				double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
 				System.out.print("Tipologia vehicle (1 - BEV | 2 - PHEV): ");
 				int tipus = InputUtils.readInt(1, 2);
+				// Creem un nou objecte de tipus Vehicle
 				Vehicle nou;
+				// Creem una variable per la ubicació
 				Coordenades ubicacio = new Coordenades(latitud, longitud);
+				// Comprobem si el vehicle es 100% electric
 				if (tipus == GestorVehicles.BEV){
+					// Si es així demanem la resta de dades
 					System.out.print("Temps de càrrega (en hores): ");
 					double carrega = InputUtils.readReal(Double.MIN_VALUE, Double.MAX_VALUE);
 					System.out.print("Tipus connector (1 - TYPE2 | 2 - CCS | 3 - CHADEMO): ");
 					int connector = InputUtils.readInt(1, 3);
+					// I creem el nou objecte
 					nou = new VehicleBEV(matricula, marca, model, autonomia, ubicacio, carrega, connector);
 				} else {
+					// Si es un vehicle del tipus PHEV, demanem la resta de dades
 					System.out.print("Capacitat de la bateria (kWh): ");
 					double capacitat = InputUtils.readReal(Double.MIN_VALUE, Double.MAX_VALUE);
 					System.out.print("Consum combustible (litres/100km): ");
 					double consum = InputUtils.readReal(0, Double.MAX_VALUE);
+					// I creem el nou objecte
 					nou = new VehiclePHEV(matricula, marca, model, autonomia, ubicacio, capacitat, consum);
 				}
+				// Finalment afegim el nou vehicle al gestor i mostrem el missatge
 				gestorV.afegir(nou);
 				System.out.println("\nEl vehicle ha estat creat.");			
 			} else {
+				// Si la matricula no existeix, mostrem el missatge
 				System.out.println("\nAquesta matrícula ja existeix.");
 			}
 		} else {
+			// Si no hi ha més espai al gestor de vehicles, mostrem el missatge
 			System.out.println("No es poden registrar més vehicles.");
 		}	
 	}
