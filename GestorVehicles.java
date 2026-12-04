@@ -12,7 +12,8 @@ public class GestorVehicles {
     // Constructor
     public GestorVehicles (int capacitat) {
         // Marquem la capacitat máxima del array
-        this.vehicles = new Vehicle[capacitat];        
+        this.vehicles = new Vehicle[capacitat];
+        this.totalVehicles = 0;     
     }
 
     // Cerca el vehicle per matrícula i en cas de no trobar-lo retornat null
@@ -20,7 +21,7 @@ public class GestorVehicles {
         // Establim que no hi ha cap vehicle amb aquesta matricula
         Vehicle vehicle = null;
         int i = 0;
-        // Cerquem la matricula i sortim en quant la trobem
+        // Cerquem la matricula i sortim en quant la trobem o quan arribem al final i no l'hagim trobat
         while(i < totalVehicles && !vehicles[i].getMatricula().equals(matricula)){
 			i++;
 		}
@@ -77,7 +78,7 @@ public class GestorVehicles {
 				llistatTipus = llistatTipus + vehicles[i].toString() + "\n";
 			} 
 		}
-		// Si el tipus no coincideix informem, no hauria de passar, però...
+		// Si no hi ha vehicles del tipus especificat, mostrem el missatge
 		if(llistatTipus.isEmpty()){
 			llistatTipus = "No hi ha vehicles del tipus especificat";
 		}
@@ -138,7 +139,7 @@ public class GestorVehicles {
 
     // Obtenir un llistat on informem de la quantitat de vehicles que hi ha de cada marca a cada tipus
     public String obtenirLlistatPerMarques() {
-		// Aques es l'exercici per fer amb el company, pero no dona per que cadascu faci una part del codi
+		// Aquest es l'exercici per fer amb el company, pero no dona per que cadascu faci una part del codi
 		// Hem intercanviat opinions i valorat la solucio individual
 		// Cadascu ha fet la que li ha semblat mes coherent
 		// Crearem un array per les marques

@@ -29,8 +29,6 @@ public class VehiclePHEV extends Vehicle {
         this.consumCombustible = consumCombustible;
     }
 
-
-
     // toString
     @Override 
     public String toString(){

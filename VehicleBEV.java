@@ -34,7 +34,7 @@ public class VehicleBEV extends Vehicle {
 
     // mètode instància
     public String informacioConnector() {
-        // Aprofitem que les constants dels connectors estan a PuntCarrega, així retornem els mateixos valors
+        // Aprofitem que les constants dels connectors estan a PuntCarrega, així retornem els mateixos valors i uinfiquem criteris
         String connector;
         switch (this.tipusConnector) {
             case PuntCarrega.TYPE2:
@@ -48,7 +48,6 @@ public class VehicleBEV extends Vehicle {
         }
         return connector;
     }
-
 
     // toString
     @Override 

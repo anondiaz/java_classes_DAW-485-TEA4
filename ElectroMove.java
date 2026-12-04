@@ -179,7 +179,7 @@ public class ElectroMove {
 				double longitud = InputUtils.readReal(Coordenades.MIN_LONG, Coordenades.MAX_LONG);
 				System.out.print("Tipologia vehicle (1 - BEV | 2 - PHEV): ");
 				int tipus = InputUtils.readInt(1, 2);
-				// Creem un nou objecte de tipus Vehicle
+				// Declarem una variable de tipus Vehicle
 				Vehicle nou;
 				// Creem una variable per la ubicació
 				Coordenades ubicacio = new Coordenades(latitud, longitud);
@@ -205,7 +205,7 @@ public class ElectroMove {
 				gestorV.afegir(nou);
 				System.out.println("\nEl vehicle ha estat creat.");			
 			} else {
-				// Si la matricula no existeix, mostrem el missatge
+				// Si la matricula ja existeix, mostrem el missatge
 				System.out.println("\nAquesta matrícula ja existeix.");
 			}
 		} else {

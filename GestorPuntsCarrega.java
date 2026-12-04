@@ -6,6 +6,7 @@ public class GestorPuntsCarrega {
     public GestorPuntsCarrega(int capacitat) {
 		// Marquem la capacitat máxima del array 
 		this.puntsCarrega = new PuntCarrega[capacitat];
+		this.totalPuntsCarrega = 0;
     }
 
     // Afegeix un punt de càrrega al gestor si hi ha espai. Retorna cert si l'ha afegit i fals en cas contrari. 
